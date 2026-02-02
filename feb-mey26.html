@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List & Kalender 3 Bulan - Muhamad Fauzan Riyadi Irham</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .user-info {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid #2a5298;
+        }
+        
+        .user-info h3 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .calendar-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .todo-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        h2 {
+            color: #2a5298;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .month-container {
+            margin-bottom: 25px;
+        }
+        
+        .month-title {
+            background-color: #2a5298;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .day-header {
+            background-color: #f0f5ff;
+            padding: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #1e3c72;
+            border-radius: 4px;
+        }
+        
+        .day {
+            padding: 10px;
+            text-align: center;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+            min-height: 60px;
+            position: relative;
+            transition: all 0.2s;
+        }
+        
+        .day:hover {
+            background-color: #eef2ff;
+            transform: translateY(-2px);
+        }
+        
+        .day-number {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .today {
+            background-color: #e1f0ff;
+            border: 2px solid #2a5298;
+        }
+        
+        .weekday {
+            border-top: 3px solid #4CAF50;
+        }
+        
+        .weekend {
+            background-color: #f8f9ff;
+            border-top: 3px solid #FF9800;
+        }
+        
+        .activity-list {
+            list-style-type: none;
+        }
+        
+        .activity-list li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background-color: #f8f9ff;
+            border-radius: 8px;
+            border-left: 4px solid #2a5298;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        
+        .activity-list li:hover {
+            background-color: #eef2ff;
+            transform: translateX(5px);
+        }
+        
+        .activity-list li.weekend-activity {
+            border-left-color: #FF9800;
+            background-color: #fff8f0;
+        }
+        
+        .activity-time {
+            font-weight: bold;
+            color: #1e3c72;
+            min-width: 100px;
+            display: inline-block;
+        }
+        
+        .activity-desc {
+            flex: 1;
+        }
+        
+        .checkbox {
+            width: 22px;
+            height: 22px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+        
+        .checked {
+            text-decoration: line-through;
+            color: #888;
+            background-color: #f0f0f0;
+        }
+        
+        .motivation {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        
+        .motivation i {
+            color: #ff9800;
+            margin-right: 8px;
+        }
+        
+        .goals {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .goals h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .day-notes {
+            font-size: 0.7rem;
+            color: #666;
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            right: 0;
+            text-align: center;
+        }
+        
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 25px;
+            border: 1px dashed #ccc;
+        }
+        
+        .instructions h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: #fffacd;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .day-header, .day {
+                font-size: 0.9rem;
+            }
+            
+            .day {
+                min-height: 50px;
+                padding: 8px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-calendar-alt"></i> To-Do List & Kalender 3 Bulan</h1>
+        <p>4 Februari 2026 - 4 Mei 2026 | Konsistensi Menuju SMA Taruna Nusantara</p>
+    </div>
+    
+    <div class="user-info">
+        <h3><i class="fas fa-user"></i> Data Pribadi</h3>
+        <p><strong>Nama:</strong> Muhamad Fauzan Riyadi Irham</p>
+        <p><strong>Umur:</strong> 14 tahun (Lahir: 6 Mei 2011)</p>
+        <p><strong>Kelas:</strong> 8 SMP (Otw 9 SMP - Perkiraan Juni 2026)</p>
+        <p><strong>Target:</strong> SMA Taruna Nusantara</p>
+    </div>
+    
+    <div class="motivation">
+        <p><i class="fas fa-quote-left"></i> Konsisten 5 hari, reward 2 hari bebas! Kamu pasti bisa gapai SMA Taruna Nusantara! Semangat Fauzan! <i class="fas fa-quote-right"></i></p>
+    </div>
+    
+    <div class="container">
+        <div class="calendar-section">
+            <h2><i class="far fa-calendar"></i> Kalender 3 Bulan</h2>
+            
+            <div class="month-container">
+                <div class="month-title">Februari 2026</div>
+                <div class="calendar">
+                    <div class="day-header">Sen</div>
+                    <div class="day-header">Sel</div>
+                    <div class="day-header">Rab</div>
+                    <div class="day-header">Kam</div>
+                    <div class="day-header">Jum</div>
+                    <div class="day-header">Sab</div>
+                    <div class="day-header">Min</div>
+                    
+                    <!-- February 2026 days -->
+                    <div class="day"></div>
+                    <div class="day"></div>
+                    <div class="day"></div>
+                    <div class="day"></div>
+                    <div class="day"></div>
+                    <div class="day weekend">30</div>
+                    <div class="day weekend">31</div>
+                    <div class="day">1</div>
+                    <div class="day">2</div>
+                    <div class="day">3</div>
+                    <div class="day today">4<span class="day-notes">Start!</span></div>
+                    <div class="day weekday">5</div>
+                    <div class="day weekday">6</div>
+                    <div class="day weekend">7</div>
+                    <div class="day weekend">8</div>
+                    <div class="day weekday">9</div>
+                    <div class="day weekday">10</div>
+                    <div class="day weekday">11</div>
+                    <div class="day weekday">12</div>
+                    <div class="day weekday">13</div>
+                    <div class="day weekend">14</div>
+                    <div class="day weekend">15</div>
+                    <div class="day weekday">16</div>
+                    <div class="day weekday">17</div>
+                    <div class="day weekday">18</div>
+                    <div class="day weekday">19</div>
+                    <div class="day weekday">20</div>
+                    <div class="day weekend">21</div>
+                    <div class="day weekend">22</div>
+                    <div class="day weekday">23</div>
+                    <div class="day weekday">24</div>
+                    <div class="day weekday">25</div>
+                    <div class="day weekday">26</div>
+                    <div class="day weekday">27</div>
+                    <div class="day weekend">28</div>
+                </div>
+            </div>
+            
+            <div class="month-container">
+                <div class="month-title">Maret 2026</div>
+                <div class="calendar">
+                    <div class="day-header">Sen</div>
+                    <div class="day-header">Sel</div>
+                    <div class="day-header">Rab</div>
+                    <div class="day-header">Kam</div>
+                    <div class="day-header">Jum</div>
+                    <div class="day-header">Sab</div>
+                    <div class="day-header">Min</div>
+                    
+                    <!-- March 2026 days -->
+                    <div class="day weekend">1</div>
+                    <div class="day weekday">2</div>
+                    <div class="day weekday">3</div>
+                    <div class="day weekday">4</div>
+                    <div class="day weekday">5</div>
+                    <div class="day weekday">6</div>
+                    <div class="day weekend">7</div>
+                    <div class="day weekend">8</div>
+                    <div class="day weekday">9</div>
+                    <div class="day weekday">10</div>
+                    <div class="day weekday">11</div>
+                    <div class="day weekday">12</div>
+                    <div class="day weekday">13</div>
+                    <div class="day weekend">14</div>
+                    <div class="day weekend">15</div>
+                    <div class="day weekday">16</div>
+                    <div class="day weekday">17</div>
+                    <div class="day weekday">18</div>
+                    <div class="day weekday">19</div>
+                    <div class="day weekday">20</div>
+                    <div class="day weekend">21</div>
+                    <div class="day weekend">22</div>
+                    <div class="day weekday">23</div>
+                    <div class="day weekday">24</div>
+                    <div class="day weekday">25</div>
+                    <div class="day weekday">26</div>
+                    <div class="day weekday">27</div>
+                    <div class="day weekend">28</div>
+                    <div class="day weekend">29</div>
+                    <div class="day weekday">30</div>
+                    <div class="day weekday">31</div>
+                    <div class="day"></div>
+                    <div class="day"></div>
+                    <div class="day"></div>
+                </div>
+            </div>
+            
+            <div class="month-container">
+                <div class="month-title">April 2026</div>
+                <div class="calendar">
+                    <div class="day-header">Sen</div>
+                    <div class="day-header">Sel</div>
+                    <div class="day-header">Rab</div>
+                    <div class="day-header">Kam</div>
+                    <div class="day-header">Jum</div>
+                    <div class="day-header">Sab</div>
+                    <div class="day-header">Min</div>
+                    
+                    <!-- April 2026 days -->
+                    <div class="day"></div>
+                    <div class="day"></div>
+                    <div class="day weekday">1</div>
+                    <div class="day weekday">2</div>
+                    <div class="day weekday">3</div>
+                    <div class="day weekend">4</div>
+                    <div class="day weekend">5</div>
+                    <div class="day weekday">6</div>
+                    <div class="day weekday">7</div>
+                    <div class="day weekday">8</div>
+                    <div class="day weekday">9</div>
+                    <div class="day weekday">10</div>
+                    <div class="day weekend">11</div>
+                    <div class="day weekend">12</div>
+                    <div class="day weekday">13</div>
+                    <div class="day weekday">14</div>
+                    <div class="day weekday">15</div>
+                    <div class="day weekday">16</div>
+                    <div class="day weekday">17</div>
+                    <div class="day weekend">18</div>
+                    <div class="day weekend">19</div>
+                    <div class="day weekday">20</div>
+                    <div class="day weekday">21</div>
+                    <div class="day weekday">22</div>
+                    <div class="day weekday">23</div>
+                    <div class="day weekday">24</div>
+                    <div class="day weekend">25</div>
+                    <div class="day weekend">26</div>
+                    <div class="day weekday">27</div>
+                    <div class="day weekday">28</div>
+                    <div class="day weekday">29</div>
+                    <div class="day weekday">30</div>
+                    <div class="day"></div>
+                </div>
+            </div>
+            
+            <div class="month-container">
+                <div class="month-title">Mei 2026 (sampai 4 Mei)</div>
+                <div class="calendar">
+                    <div class="day-header">Sen</div>
+                    <div class="day-header">Sel</div>
+                    <div class="day-header">Rab</div>
+                    <div class="day-header">Kam</div>
+                    <div class="day-header">Jum</div>
+                    <div class="day-header">Sab</div>
+                    <div class="day-header">Min</div>
+                    
+                    <!-- May 2026 days (first 4 days) -->
+                    <div class="day"></div>
+                    <div class="day"></div>
+                    <div class="day"></div>
+                    <div class="day"></div>
+                    <div class="day">1</div>
+                    <div class="day weekend">2</div>
+                    <div class="day weekend">3</div>
+                    <div class="day today">4<span class="day-notes">Finish!</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="todo-section">
+            <h2><i class="fas fa-tasks"></i> To-Do List Harian (Senin-Jumat)</h2>
+            
+            <div class="day-selector">
+                <p><strong>Hari ini:</strong> <span id="current-day">Rabu, 4 Februari 2026</span></p>
+                <p><strong>Laporan:</strong> Centang checklist di bawah untuk melaporkan aktivitas hari sebelumnya</p>
+            </div>
+            
+            <ul class="activity-list">
+                <li>
+                    <input type="checkbox" class="checkbox" id="activity1" data-day="tuesday">
+                    <span class="activity-time">06.30-15.55</span>
+                    <span class="activity-desc">Bangun tidur, mandi, sekolah (Mata -3, catatan lihat ke teman/dikte guru)</span>
+                </li>
+                <li>
+                    <input type="checkbox" class="checkbox" id="activity2" data-day="tuesday">
+                    <span class="activity-time">16.00-16.20</span>
+                    <span class="activity-desc">Mandi setelah pulang sekolah (konsisten, jangan males!)</span>
+                </li>
+                <li>
+                    <input type="checkbox" class="checkbox" id="activity3" data-day="tuesday">
+                    <span class="activity-time">16.20-17.20</span>
+                    <span class="activity-desc">Chat teman luar negeri + Duolingo + Review materi SMP (fokus untuk persiapan sekolah)</span>
+                </li>
+                <li>
+                    <input type="checkbox" class="checkbox" id="activity4" data-day="tuesday">
+                    <span class="activity-time">17.20-17.50</span>
+                    <span class="activity-desc">Reward: Scroll Instagram</span>
+                </li>
+                <li>
+                    <input type="checkbox" class="checkbox" id="activity5" data-day="tuesday">
+                    <span class="activity-time">17.50-18.05</span>
+                    <span class="activity-desc">Merenung tanpa HP di senja (menikmati dunia!)</span>
+                </li>
+                <li>
+                    <input type="checkbox" class="checkbox" id="activity6" data-day="tuesday">
+                    <span class="activity-time">18.05-19.00</span>
+                    <span class="activity-desc">Time to family</span>
+                </li>
+                <li>
+                    <input type="checkbox" class="checkbox" id="activity7" data-day="tuesday">
+                    <span class="activity-time">19.00-21.00</span>
+                    <span class="activity-desc" id="zoom-class">-</span>
+                </li>
+                <li>
+                    <input type="checkbox" class="checkbox" id="activity8" data-day="tuesday">
+                    <span class="activity-time">21.00-21.30</span>
+                    <span class="activity-desc">Cuci kaki, bersih-bersih, bisa untuk BAB</span>
+                </li>
+                <li>
+                    <input type="checkbox" class="checkbox" id="activity9" data-day="tuesday">
+                    <span class="activity-time">22.00</span>
+                    <span class="activity-desc">Tidur!</span>
+                </li>
+            </ul>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Petunjuk Penggunaan:</h3>
+                <p>1. Untuk hari <strong>Senin</strong>, centang checklist di hari <strong>Selasa</strong></p>
+                <p>2. Untuk hari <strong>Selasa</strong>, centang checklist di hari <strong>Rabu</strong></p>
+                <p>3. Dan seterusnya (sistem laporan hari berikutnya)</p>
+                <p>4. <strong>Sabtu & Minggu:</strong> Free time! (tidak ada checklist, waktu reward)</p>
+                <p>5. <strong>Khusus Jumat malam:</strong> Zoom bahasa Inggris dasar (19.00-21.00)</p>
+                <p>6. <strong>Khusus Minggu malam:</strong> Zoom bahasa Rusia (19.00-21.00)</p>
+            </div>
+            
+            <div class="goals">
+                <h3><i class="fas fa-bullseye"></i> Target Utama:</h3>
+                <p>✅ <strong>SMA Taruna Nusantara</strong> - Persiapan dari sekarang!</p>
+                <p>✅ <strong>Konsisten 5 hari</strong>, reward 2 hari bebas</p>
+                <p>✅ <strong>Review materi SMP</strong> untuk fokus di sekolah</p>
+                <p>✅ <strong>Jaga persahabatan luar negeri</strong> + Duolingo setiap hari</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>To-Do List & Kalender 3 Bulan (4 Februari 2026 - 4 Mei 2026) | Dibuat khusus untuk Muhamad Fauzan Riyadi Irham</p>
+        <p>Semangat meraih SMA Taruna Nusantara! 🥹🤩🚀</p>
+    </div>
+
+    <script>
+        // Set hari dan tanggal saat ini
+        const today = new Date(2026, 1, 4); // 4 Februari 2026 (bulan dimulai dari 0)
+        const dayNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+        const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        
+        // Fungsi untuk mendapatkan nama hari dalam bahasa Indonesia
+        function getIndonesianDayName(date) {
+            return dayNames[date.getDay()];
+        }
+        
+        // Fungsi untuk memformat tanggal
+        function formatDate(date) {
+            return `${getIndonesianDayName(date)}, ${date.getDate()} ${monthNames[date.getMonth()]} ${date.getFullYear()}`;
+        }
+        
+        // Set tanggal hari ini di halaman
+        document.getElementById('current-day').textContent = formatDate(today);
+        
+        // Tentukan hari apa untuk Zoom class
+        function updateZoomClass() {
+            const dayOfWeek = today.getDay(); // 0=Minggu, 1=Senin, ..., 6=Sabtu
+            const zoomElement = document.getElementById('zoom-class');
+            
+            if (dayOfWeek === 5) { // Jumat
+                zoomElement.textContent = "Belajar bahasa Inggris dasar via Zoom";
+                zoomElement.parentElement.style.display = "block";
+            } else if (dayOfWeek === 0) { // Minggu
+                zoomElement.textContent = "Belajar bahasa Rusia via Zoom";
+                zoomElement.parentElement.style.display = "block";
+            } else {
+                zoomElement.parentElement.style.display = "none";
+            }
+        }
+        
+        // Update zoom class berdasarkan hari
+        updateZoomClass();
+        
+        // Simulasi perubahan hari (untuk demo)
+        let currentSimulatedDay = 2; // Rabu (index 2 dalam dayNames)
+        
+        // Fungsi untuk mengubah hari (untuk demonstrasi)
+        function changeDay(dayOffset) {
+            currentSimulatedDay = (currentSimulatedDay + dayOffset + 7) % 7;
+            const simulatedDate = new Date(today);
+            simulatedDate.setDate(today.getDate() + dayOffset);
+            
+            document.getElementById('current-day').textContent = formatDate(simulatedDate);
+            
+            // Update zoom class berdasarkan hari yang disimulasikan
+            const dayOfWeek = simulatedDate.getDay();
+            const zoomElement = document.getElementById('zoom-class');
+            
+            if (dayOfWeek === 5) { // Jumat
+                zoomElement.textContent = "Belajar bahasa Inggris dasar via Zoom";
+                zoomElement.parentElement.style.display = "block";
+            } else if (dayOfWeek === 0) { // Minggu
+                zoomElement.textContent = "Belajar bahasa Rusia via Zoom";
+                zoomElement.parentElement.style.display = "block";
+            } else {
+                zoomElement.parentElement.style.display = "none";
+            }
+            
+            // Update data-day attribute pada checkbox sesuai dengan hari sebelumnya
+            const previousDayIndex = (dayOfWeek - 1 + 7) % 7;
+            const previousDayName = dayNames[previousDayIndex].toLowerCase();
+            
+            document.querySelectorAll('.checkbox').forEach(checkbox => {
+                checkbox.setAttribute('data-day', previousDayName);
+            });
+            
+            // Reset checkbox (untuk simulasi)
+            if (dayOffset !== 0) {
+                document.querySelectorAll('.checkbox').forEach(checkbox => {
+                    checkbox.checked = false;
+                    const listItem = checkbox.parentElement;
+                    listItem.classList.remove('checked');
+                });
+            }
+        }
+        
+        // Untuk demo, tambahkan tombol navigasi hari
+        const daySelector = document.querySelector('.day-selector');
+        const navButtons = document.createElement('div');
+        navButtons.innerHTML = `
+            <div style="margin-top: 10px; display: flex; gap: 10px;">
+                <button id="prev-day" style="padding: 5px 10px; background: #2a5298; color: white; border: none; border-radius: 4px; cursor: pointer;">← Hari Sebelumnya</button>
+                <button id="next-day" style="padding: 5px 10px; background: #2a5298; color: white; border: none; border-radius: 4px; cursor: pointer;">Hari Berikutnya →</button>
+                <button id="reset-day" style="padding: 5px 10px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer;">Hari Ini</button>
+            </div>
+        `;
+        daySelector.appendChild(navButtons);
+        
+        document.getElementById('prev-day').addEventListener('click', () => changeDay(-1));
+        document.getElementById('next-day').addEventListener('click', () => changeDay(1));
+        document.getElementById('reset-day').addEventListener('click', () => changeDay(0));
+        
+        // Handle checkbox click
+        document.querySelectorAll('.checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const listItem = this.parentElement;
+                if (this.checked) {
+                    listItem.classList.add('checked');
+                } else {
+                    listItem.classList.remove('checked');
+                }
+            });
+        });
+        
+        // Tandai hari ini di kalender
+        document.querySelectorAll('.day').forEach(dayElement => {
+            if (dayElement.textContent.includes('4') && !dayElement.textContent.includes('14') && !dayElement.textContent.includes('24')) {
+                // Tandai 4 Februari sebagai hari mulai
+                if (dayElement.parentElement.parentElement.querySelector('.month-title').textContent.includes('Februari')) {
+                    dayElement.classList.add('today');
+                }
+                
+                // Tandai 4 Mei sebagai hari akhir
+                if (dayElement.parentElement.parentElement.querySelector('.month-title').textContent.includes('Mei')) {
+                    dayElement.classList.add('today');
+                }
+            }
+        });
+        
+        // Tandai hari weekday vs weekend
+        document.querySelectorAll('.calendar').forEach(calendar => {
+            const days = calendar.querySelectorAll('.day');
+            let dayCounter = 0;
+            
+            days.forEach(day => {
+                if (day.textContent.trim() !== '') {
+                    // Cari hari dalam minggu berdasarkan posisi
+                    const dayOfWeek = dayCounter % 7;
+                    
+                    if (dayOfWeek === 5 || dayOfWeek === 6) { // Sabtu atau Minggu
+                        day.classList.add('weekend');
+                    } else {
+                        day.classList.add('weekday');
+                    }
+                    
+                    dayCounter++;
+                }
+            });
+        });
+        
+        // Inisialisasi data-day untuk checkbox (hari sebelumnya adalah Selasa)
+        document.querySelectorAll('.checkbox').forEach(checkbox => {
+            checkbox.setAttribute('data-day', 'selasa');
+        });
+    </script>
+</body>
+</html>
